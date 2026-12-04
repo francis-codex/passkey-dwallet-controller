@@ -1,9 +1,9 @@
 version: 2
 updates:
-  - package-ecosystem: cargo
-    directory: /
-    schedule:
-      interval: weekly
+  # cargo is left out on purpose: the workspace path-deps the Ika SDK from
+  # ../Code/ika-pre-alpha (see README "Build & deploy"), which is not in this
+  # repo, so every Dependabot cargo run failed with "path based dependencies
+  # could not be retrieved". Bump Rust deps by hand against an Ika checkout.
   - package-ecosystem: npm
     directory: /client
     schedule:
